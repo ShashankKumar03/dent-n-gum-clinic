@@ -85,8 +85,8 @@ export async function setSessionCookie(user: SafeUser): Promise<void> {
     httpOnly: true,
     sameSite: "lax",
     path: "/",
-    // Set FORCE_SECURE_COOKIES=true when deploying behind HTTPS
-    secure: process.env.FORCE_SECURE_COOKIES === "true",
+    // Set FORCE_SECURE_COOKIES=true for non-Vercel HTTPS deployments; Vercel is always HTTPS
+    secure: process.env.FORCE_SECURE_COOKIES === "true" || process.env.VERCEL === "1",
     maxAge: 60 * 60 * 24 * 7,
   });
 }
